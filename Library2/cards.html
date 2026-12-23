@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BibUA</title>
+    <link rel="stylesheet" href="./style.css">
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <nav>
+                <ul>
+                    <li><a href="./books.html">Книги</a></li>
+                    <li><a href="./visiters.html">Відвідувачі</a></li>
+                    <li><a href="./cards.html">Картки</a></li>
+                    <li><a href="./statistic.html">Статистика</a></li>
+                    <li><a href="./game.html">Ігри</a></li>
+                    <li><a href="./citata.html">Цитата</a></li>
+                </ul>
+            </nav>
+        </header>
+    </div>
+    <div class="container">
+        <div class="cards-header">
+            <p>BOOK CARDS:</p>
+            <button type="button" id="open-issue-form" class="open-modal-btn">Видати книгу</button>
+        </div>
+
+        <div id="issue-form" class="issue-form">
+            <label>
+                Відвідувач:
+                <select id="visitor-select">
+                    <option value="">Оберіть відвідувача</option>
+                </select>
+            </label>
+            <label>
+                Книга:
+                <select id="book-select">
+                    <option value="">Оберіть книгу</option>
+                </select>
+            </label>
+            <button type="button" id="issue-book">Видати</button>
+        </div>
+
+        <div class="cards-table-wrap">
+            <table class="cards-table">
+                <thead>
+                    <tr>
+                        <th>ID картки</th>
+                        <th>Відвідувач</th>
+                        <th>Книга</th>
+                        <th>Дата видачі</th>
+                        <th>Дата повернення</th>
+                        <th>Дія</th>
+                    </tr>
+                </thead>
+                <tbody id="cards-table-body"></tbody>
+            </table>
+        </div>
+    </div>
+
+    <script src="./app.js"></script>
+</body>
+
+</html>

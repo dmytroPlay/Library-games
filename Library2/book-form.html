@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>New book</title>
+    <link rel="stylesheet" href="./style.css">
+</head>
+
+<body class="book-form-body">
+    <p>New book:</p>
+    <form action="">
+        <p>Poster:</p>
+        <input type="file" id="poster">
+        <p>Title:</p>
+        <input type="text" placeholder="Title" id="title">
+        <p>Author:</p>
+        <input type="text" placeholder="Author" id="author">
+        <p>Year:</p>
+        <input type="number" placeholder="Year" id="year">
+        <p>Publisher:</p>
+        <input type="text" placeholder="Publisher" id="publisher">
+        <p>Pages:</p>
+        <input type="number" placeholder="Pages" id="pages">
+        <button type="button" class="book-save-btn" onclick="addBook()">Save</button>
+    </form>
+
+    <script src="./app.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BibUA</title>
+    <link rel="stylesheet" href="./style.css">
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <nav>
+                <ul>
+                    <li><a href="./books.html">Книги</a></li>
+                    <li><a href="./visiters.html">Відвідувачі</a></li>
+                    <li><a href="./cards.html">Картки</a></li>
+                    <li><a href="./statistic.html">Статистика</a></li>
+                    <li><a href="./game.html">Ігри</a></li>
+                    <li><a href="./citata.html">Цитата</a></li>
+                </ul>
+            </nav>
+        </header>
+    </div>
+    <div class="container">
+        <div>
+            <p>ALL BOOKS:</p>
+            <label for="book-modal" class="open-modal-btn">ДОДАТИ КНИГУ</label>
+        </div>
+        <input type="text" id="book-search" placeholder="Пошук книги">
+        <hr>
+    </div>
+
+    <input type="checkbox" id="book-modal" class="modal-toggle">
+
+    <div class="modal-overlay">
+        <label for="book-modal" class="modal-backdrop"></label>
+        <div class="modal-window book-modal-window">
+            <label for="book-modal" class="close-btn">&times;</label>
+            <iframe src="book-form.html"></iframe>
+        </div>
+    </div>
+
+
+
+    <div id="books">
+
+    </div>
+    <script src="./app.js"></script>
+</body>
+
+</html>

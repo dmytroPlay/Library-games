@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BibUA</title>
+    <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <nav>
+                <ul>
+                    <li><a href="./books.html">Книги</a></li>
+                    <li><a href="./visiters.html">Відвідувачі</a></li>
+                    <li><a href="./cards.html">Картки</a></li>
+                    <li><a href="./statistic.html">Статистика</a></li>
+                    <li><a href="./game.html">Ігри</a></li>
+                    <li><a href="./citata.html">Цитата</a></li>
+                </ul>
+            </nav>
+        </header>
+    </div>
+
+    <main class="container statistics-container">
+        <h1>Статистика бібліотеки</h1>
+        <div class="statistics-grid">
+            <section class="statistics-card">
+                <h2>5 найпопулярніших книг</h2>
+                <ol id="popular-books"></ol>
+            </section>
+            <section class="statistics-card">
+                <h2>5 найактивніших відвідувачів</h2>
+                <ol id="active-visitors"></ol>
+            </section>
+        </div>
+    </main>
+
+    <script src="./app.js"></script>
+</body>
+</html>

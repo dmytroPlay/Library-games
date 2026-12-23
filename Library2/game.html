@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BibUA</title>
+    <style>
+        body {
+            position: relative;
+            margin: 0;
+            background:
+                radial-gradient(ellipse at 50% 42%, rgba(0, 100, 120, 0.2), transparent 48%),
+                radial-gradient(ellipse at 50% 100%, rgba(30, 0, 80, 0.18), transparent 55%),
+                #05070d;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            overflow: hidden;
+            color: #e8feff;
+            font-family: "Courier New", monospace;
+        }
+
+        p:first-of-type {
+            position: absolute;
+            top: max(8px, calc(50% - 330px));
+            left: 50%;
+            transform: translateX(-50%);
+            color: #fff;
+            font-family: "Courier New", monospace;
+            font-size: clamp(2rem, 5vw, 4.5rem);
+            font-weight: 800;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            margin: 0 0 36px;
+            text-shadow:
+                0 0 5px #fff,
+                0 0 10px #fff,
+                0 0 20px #0ff,
+                0 0 40px #0ff,
+                0 0 80px #0ff;
+            animation: neon-pulse 1.8s ease-in-out infinite alternate;
+
+        }
+
+        @keyframes neon-pulse {
+            from {
+                opacity: 0.82;
+                text-shadow:
+                    0 0 4px #fff,
+                    0 0 8px #fff,
+                    0 0 16px #0ff,
+                    0 0 32px #0ff;
+            }
+
+            to {
+                opacity: 1;
+                text-shadow:
+                    0 0 6px #fff,
+                    0 0 12px #fff,
+                    0 0 24px #0ff,
+                    0 0 48px #0ff,
+                    0 0 96px #0ff;
+            }
+
+        }
+
+
+        canvas {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            margin: 0;
+            transform: translate(-50%, -50%);
+        }
+
+        button {
+            position: absolute;
+            top: calc(50% + 210px);
+            left: 50%;
+            margin: 0;
+            padding: 13px 30px;
+            border: 1px solid #00f5ff;
+            border-radius: 8px;
+            background: linear-gradient(135deg, rgba(0, 245, 255, 0.16), rgba(0, 245, 255, 0.04));
+            color: #dfffff;
+            font: 700 1.05rem "Courier New", monospace;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            text-shadow: 0 0 8px #00f5ff;
+            box-shadow: 0 0 10px rgba(0, 245, 255, 0.35), inset 0 0 10px rgba(0, 245, 255, 0.08);
+            cursor: pointer;
+            transform: translateX(-50%);
+            transition: background 160ms ease, box-shadow 160ms ease, transform 160ms ease;
+        }
+
+        button:hover {
+            background: rgba(0, 245, 255, 0.24);
+            box-shadow: 0 0 18px rgba(0, 245, 255, 0.7), inset 0 0 12px rgba(0, 245, 255, 0.14);
+            transform: translate(-50%, -2px);
+        }
+
+        button:focus-visible {
+            outline: 2px solid #fff;
+            outline-offset: 4px;
+        }
+
+        #back-button {
+            position: fixed;
+            top: 16px;
+            left: 16px;
+            z-index: 1;
+            padding: 10px 14px;
+            border: 1px solid rgba(0, 245, 255, 0.55);
+            border-radius: 8px;
+            background: rgba(0, 20, 28, 0.85);
+            color: #dfffff;
+            font: 700 0.9rem "Courier New", monospace;
+            letter-spacing: 0.04em;
+            text-decoration: none;
+            text-shadow: 0 0 8px #00f5ff;
+            box-shadow: 0 0 10px rgba(0, 245, 255, 0.25);
+        }
+
+        #back-button:hover {
+            background: rgba(0, 245, 255, 0.24);
+        }
+
+        #p,
+        #p1 {
+            position: absolute;
+            left: 50%;
+            min-width: 190px;
+            margin: 0;
+            padding: 3px 16px;
+            border: 1px solid rgba(0, 245, 255, 0.35);
+            border-radius: 6px;
+            background: rgba(0, 20, 28, 0.72);
+            color: #b9ffff;
+            font-size: 1rem;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-align: center;
+            text-shadow: 0 0 8px rgba(0, 245, 255, 0.85);
+            box-shadow: 0 0 12px rgba(0, 245, 255, 0.12);
+            transform: translateX(-50%);
+        }
+
+        #p {
+            top: calc(50% + 266px);
+        }
+
+        #p1 {
+            top: calc(50% + 302px);
+            color: #ffd9ff;
+            border-color: rgba(255, 70, 220, 0.38);
+            text-shadow: 0 0 8px rgba(255, 70, 220, 0.8);
+            box-shadow: 0 0 12px rgba(255, 70, 220, 0.12);
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            p:first-of-type {
+                animation: none;
+            }
+
+            button {
+                transition: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <a id="back-button" href="./visiters.html">← Відвідувачі</a>
+    <p>NEON SNAKE</p>
+    <canvas height="400" width="400" id="canvas"></canvas>
+    <button onclick="startGame()">Start Game</button>
+    <p id="p">Score: 0</p>
+    <p id="p1">Max Score: 0</p>
+
+    <script>
+        const canvas = document.getElementById('canvas');
+        let p = document.getElementById("p");
+        let p1 = document.getElementById("p1");
+        let food;
+        let max_score = Number(localStorage.getItem("max_score") || 0);
+        p1.textContent = `Max Score: ${max_score}`
+        const ctx = canvas.getContext('2d');
+        const cellSize = 20;
+        const canvasSize = 400;
+        let gameTimer;
+        let canTurn;
+        let score = 0
+
+
+        function drawGrid() {
+            ctx.beginPath();
+            ctx.strokeStyle = 'white';
+            ctx.lineWidth = 1;
+
+            for (let i = cellSize; i < canvasSize; i += cellSize) {
+                ctx.moveTo(i, 0);
+                ctx.lineTo(i, canvasSize);
+                ctx.moveTo(0, i);
+                ctx.lineTo(canvasSize, i);
+            }
+
+            ctx.stroke();
+
+            ctx.beginPath();
+            ctx.lineWidth = 3;
+            ctx.strokeRect(0, 0, 400, 400)
+            ctx.strokeStyle = 'white';
+
+            ctx.stroke();
+        }
+
+
+        let snake = [
+            { x: 40, y: 200 },
+            { x: 20, y: 200 },
+            { x: 0, y: 200 }
+        ];
+
+
+        let direction = 'RIGHT';
+
+
+        function drawSnake() {
+            snake.forEach((segment, index) => {
+                const isHead = index === 0;
+                const gradient = ctx.createLinearGradient(
+                    segment.x,
+                    segment.y,
+                    segment.x + cellSize,
+                    segment.y + cellSize
+                );
+
+                gradient.addColorStop(0, isHead ? '#eafff0' : '#55ff9a');
+                gradient.addColorStop(1, isHead ? '#32e879' : '#008f4c');
+
+                ctx.beginPath();
+                ctx.roundRect(segment.x + 1, segment.y + 1, cellSize - 2, cellSize - 2, 6);
+                ctx.fillStyle = gradient;
+                ctx.shadowColor = isHead ? '#9dffc0' : '#00ff88';
+                ctx.shadowBlur = isHead ? 14 : 8;
+                ctx.fill();
+                ctx.shadowBlur = 0;
+                ctx.strokeStyle = isHead ? 'rgba(235, 255, 242, 0.9)' : 'rgba(145, 255, 190, 0.55)';
+                ctx.lineWidth = 1;
+                ctx.stroke();
+            });
+
+            const head = snake[0];
+            const eyes = direction === 'UP'
+                ? [{ x: head.x + 6, y: head.y + 6 }, { x: head.x + 14, y: head.y + 6 }]
+                : direction === 'DOWN'
+                    ? [{ x: head.x + 6, y: head.y + 14 }, { x: head.x + 14, y: head.y + 14 }]
+                    : direction === 'LEFT'
+                        ? [{ x: head.x + 6, y: head.y + 6 }, { x: head.x + 6, y: head.y + 14 }]
+                        : [{ x: head.x + 14, y: head.y + 6 }, { x: head.x + 14, y: head.y + 14 }];
+            const pupilOffset = direction === 'UP'
+                ? { x: 0, y: -1 }
+                : direction === 'DOWN'
+                    ? { x: 0, y: 1 }
+                    : direction === 'LEFT'
+                        ? { x: -1, y: 0 }
+                        : { x: 1, y: 0 };
+
+            eyes.forEach((eye) => {
+                ctx.beginPath();
+                ctx.arc(eye.x, eye.y, 2.5, 0, Math.PI * 2);
+                ctx.fillStyle = '#f3fff7';
+                ctx.fill();
+
+                ctx.beginPath();
+                ctx.arc(eye.x + pupilOffset.x, eye.y + pupilOffset.y, 1.2, 0, Math.PI * 2);
+                ctx.fillStyle = '#063b20';
+                ctx.fill();
+            });
+        }
+
+
+        document.addEventListener('keydown', (event) => {
+            if (!canTurn) return;
+            const directions = {
+                ArrowUp: 'UP',
+                KeyW: 'UP',
+                ArrowDown: 'DOWN',
+                KeyS: 'DOWN',
+                ArrowLeft: 'LEFT',
+                KeyA: 'LEFT',
+                ArrowRight: 'RIGHT',
+                KeyD: 'RIGHT'
+            };
+            const nextDirection = directions[event.code] || directions[event.key];
+            const opposite = {
+                UP: 'DOWN',
+                DOWN: 'UP',
+                LEFT: 'RIGHT',
+                RIGHT: 'LEFT'
+            };
+
+            if (nextDirection && nextDirection !== opposite[direction]) {
+                direction = nextDirection;
+                canTurn = false;
+            }
+        });
+
+
+
+        function update(snake) {
+            canTurn = true
+            const head = { x: snake[0].x, y: snake[0].y };
+
+            if (direction === 'UP') {
+                head.y -= cellSize;
+            }
+            else if (direction === 'DOWN') {
+                head.y += cellSize;
+            }
+            else if (direction === 'LEFT') {
+                head.x -= cellSize;
+            }
+            else if (direction === 'RIGHT') {
+                head.x += cellSize;
+            }
+            const hitWall = head.x < 0 || head.x >= canvasSize || head.y < 0 || head.y >= canvasSize
+            const hitSelf = snake.some((segment) => segment.x === head.x && segment.y === head.y)
+
+            if (hitSelf || hitWall) {
+                clearInterval(gameTimer)
+                alert("Game Over")
+                return;
+            }
+            eatFood = snake.some((segment) => segment.x === food.x && segment.y === food.y)
+            snake.unshift(head);
+            if (!eatFood) {
+                snake.pop();
+            }
+
+
+
+            if (eatFood) {
+                placeFood()
+                placePoison()
+                score += 1
+            }
+
+            eatPoison = snake.some((segment) => segment.x === poison.x && segment.y === poison.y)
+
+            if (eatPoison) {
+                clearInterval(gameTimer)
+                alert("Game Over")
+            }
+
+            p.textContent = `Score: ${score}`
+
+            if (max_score < score) {
+                max_score = score
+                p1.textContent = `Max Score: ${max_score}`
+                localStorage.setItem("max_score", max_score)
+            }
+        }
+
+
+
+        function gameLoop() {
+            ctx.clearRect(0, 0, canvasSize, canvasSize);
+
+            update(snake);
+            drawGrid();
+            drawSnake();
+            drawFood();
+            drawPoison()
+
+
+        }
+
+        function stepNow() {
+            clearInterval(gameTimer)
+            gameLoop();
+            gameTimer = setInterval(gameLoop, 150);
+        }
+
+
+        function startGame() {
+            placeFood()
+            placePoison()
+            snake = [
+                { x: 40, y: 200 },
+                { x: 20, y: 200 },
+                { x: 0, y: 200 }
+            ];
+
+            direction = 'RIGHT';
+            stepNow();
+            score = 0
+            p.textContent = `Score: ${score}`
+        }
+
+
+
+        function placeFood() {
+            food = {
+                x: Math.floor(Math.random() * 20) * 20,
+                y: Math.floor(Math.random() * 20) * 20
+            }
+
+        }
+
+        function drawFood() {
+            ctx.save();
+
+            const appleGradient = ctx.createLinearGradient(
+                food.x + 3,
+                food.y + 4,
+                food.x + 17,
+                food.y + 18
+            );
+            appleGradient.addColorStop(0, '#ff8b9b');
+            appleGradient.addColorStop(0.45, '#ff3157');
+            appleGradient.addColorStop(1, '#b90035');
+
+            ctx.beginPath();
+            ctx.moveTo(food.x + 10, food.y + 6);
+            ctx.bezierCurveTo(food.x + 4, food.y + 2, food.x + 1, food.y + 7, food.x + 2, food.y + 11);
+            ctx.bezierCurveTo(food.x + 3, food.y + 16, food.x + 7, food.y + 19, food.x + 10, food.y + 18);
+            ctx.bezierCurveTo(food.x + 13, food.y + 19, food.x + 17, food.y + 16, food.x + 18, food.y + 11);
+            ctx.bezierCurveTo(food.x + 19, food.y + 7, food.x + 16, food.y + 2, food.x + 10, food.y + 6);
+            ctx.closePath();
+            ctx.fillStyle = appleGradient;
+            ctx.shadowColor = '#ff174f';
+            ctx.shadowBlur = 10;
+            ctx.fill();
+
+            ctx.shadowBlur = 0;
+            ctx.beginPath();
+            ctx.ellipse(food.x + 6, food.y + 9, 1.5, 3, -0.5, 0, Math.PI * 2);
+            ctx.fillStyle = 'rgba(255, 235, 240, 0.8)';
+            ctx.fill();
+
+            ctx.beginPath();
+            ctx.moveTo(food.x + 10, food.y + 6);
+            ctx.quadraticCurveTo(food.x + 10, food.y + 2, food.x + 13, food.y + 1);
+            ctx.strokeStyle = '#9b5b2a';
+            ctx.lineWidth = 1.5;
+            ctx.lineCap = 'round';
+            ctx.stroke();
+
+            ctx.beginPath();
+            ctx.moveTo(food.x + 11, food.y + 4);
+            ctx.quadraticCurveTo(food.x + 14, food.y, food.x + 17, food.y + 2);
+            ctx.quadraticCurveTo(food.x + 16, food.y + 6, food.x + 11, food.y + 4);
+            ctx.closePath();
+            ctx.fillStyle = '#55ff91';
+            ctx.shadowColor = '#38ff83';
+            ctx.shadowBlur = 5;
+            ctx.fill();
+
+            ctx.restore();
+        }
+
+
+
+        function placePoison() {
+            poison = {
+                x: Math.floor(Math.random() * 20) * 20,
+                y: Math.floor(Math.random() * 20) * 20
+            }
+            if (food.x === poison.x && food.y === poison.y) {
+                placePoison()
+            }
+
+        }
+        function drawPoison() {
+            const { x, y } = poison;
+            ctx.save();
+
+            const glassGradient = ctx.createLinearGradient(x + 3, y + 5, x + 17, y + 18);
+            glassGradient.addColorStop(0, 'rgba(230, 255, 242, 0.9)');
+            glassGradient.addColorStop(0.35, 'rgba(105, 255, 153, 0.62)');
+            glassGradient.addColorStop(1, 'rgba(16, 104, 57, 0.88)');
+
+            ctx.beginPath();
+            ctx.moveTo(x + 7, y + 5);
+            ctx.lineTo(x + 13, y + 5);
+            ctx.lineTo(x + 13, y + 9);
+            ctx.bezierCurveTo(x + 16, y + 11, x + 17, y + 12, x + 17, y + 15);
+            ctx.bezierCurveTo(x + 17, y + 18, x + 15, y + 19, x + 13, y + 19);
+            ctx.lineTo(x + 7, y + 19);
+            ctx.bezierCurveTo(x + 5, y + 19, x + 3, y + 18, x + 3, y + 15);
+            ctx.bezierCurveTo(x + 3, y + 12, x + 4, y + 11, x + 7, y + 9);
+            ctx.closePath();
+            ctx.fillStyle = glassGradient;
+            ctx.shadowColor = '#39ff68';
+            ctx.shadowBlur = 10;
+            ctx.fill();
+
+            ctx.save();
+            ctx.clip();
+            const liquidGradient = ctx.createLinearGradient(x + 5, y + 11, x + 14, y + 19);
+            liquidGradient.addColorStop(0, '#d6ff62');
+            liquidGradient.addColorStop(0.45, '#65f52d');
+            liquidGradient.addColorStop(1, '#12a936');
+            ctx.beginPath();
+            ctx.moveTo(x + 2, y + 12);
+            ctx.quadraticCurveTo(x + 6, y + 10, x + 10, y + 12);
+            ctx.quadraticCurveTo(x + 14, y + 14, x + 18, y + 11);
+            ctx.lineTo(x + 18, y + 20);
+            ctx.lineTo(x + 2, y + 20);
+            ctx.closePath();
+            ctx.fillStyle = liquidGradient;
+            ctx.shadowBlur = 0;
+            ctx.fill();
+            ctx.restore();
+
+            ctx.beginPath();
+            ctx.moveTo(x + 7, y + 5);
+            ctx.lineTo(x + 13, y + 5);
+            ctx.lineTo(x + 13, y + 9);
+            ctx.bezierCurveTo(x + 16, y + 11, x + 17, y + 12, x + 17, y + 15);
+            ctx.bezierCurveTo(x + 17, y + 18, x + 15, y + 19, x + 13, y + 19);
+            ctx.lineTo(x + 7, y + 19);
+            ctx.bezierCurveTo(x + 5, y + 19, x + 3, y + 18, x + 3, y + 15);
+            ctx.bezierCurveTo(x + 3, y + 12, x + 4, y + 11, x + 7, y + 9);
+            ctx.closePath();
+            ctx.strokeStyle = 'rgba(224, 255, 235, 0.95)';
+            ctx.lineWidth = 1;
+            ctx.shadowBlur = 4;
+            ctx.stroke();
+
+            ctx.beginPath();
+            ctx.roundRect(x + 7, y + 2, 6, 4, 1);
+            ctx.fillStyle = '#9b5b2a';
+            ctx.strokeStyle = '#f1c57a';
+            ctx.lineWidth = 1;
+            ctx.fill();
+            ctx.stroke();
+
+            ctx.shadowBlur = 0;
+            ctx.beginPath();
+            ctx.arc(x + 10, y + 14, 2.2, 0, Math.PI * 2);
+            ctx.fillStyle = '#eaffd8';
+            ctx.fill();
+            ctx.fillStyle = '#205020';
+            ctx.beginPath();
+            ctx.arc(x + 9.2, y + 13.7, 0.55, 0, Math.PI * 2);
+            ctx.arc(x + 10.8, y + 13.7, 0.55, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.fillRect(x + 9.5, y + 15.1, 1, 0.7);
+
+            ctx.restore();
+        }
+
+
+
+
+
+
+
+
+    </script>
+
+</body>
+
+</html>

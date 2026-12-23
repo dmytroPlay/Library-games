@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BibUA</title>
+    <link rel="stylesheet" href="./style.css">
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <nav>
+                <ul>
+                    <li><a href="./books.html">Книги</a></li>
+                    <li><a href="./visiters.html">Відвідувачі</a></li>
+                    <li><a href="./cards.html">Картки</a></li>
+                    <li><a href="./statistic.html">Статистика</a></li>
+                    <li><a href="./game.html">Ігри</a></li>
+                    <li><a href="./citata.html">Цитата</a></li>
+                </ul>
+            </nav>
+        </header>
+    </div>
+    <div class="container">
+        <div>
+            <p>ALL VISITORS:</p>
+            <button onclick="renderVisitors()">Reload</button>
+            <label for="visitor-modal" class="open-modal-btn">NEW VISITOR</label>
+        </div>
+        <hr>
+        <div>
+            <div>
+                <p>Sort by: </p>
+                <form action="">
+                    <select name="" id="select">
+                        <option value="">ID</option>
+                        <option value="">Name</option>
+                        <option value="">Phone number</option>
+                    </select>
+                    <button type="submit">Sort</button>
+                </form>
+            </div>
+
+            <div>
+                <p>Search:</p>
+                <input type="text" placeholder="Search" id="input">
+            </div>
+        </div>
+    </div>
+    <input type="checkbox" id="visitor-modal" class="modal-toggle">
+
+    <div class="modal-overlay">
+        <label for="visitor-modal" class="modal-backdrop"></label>
+        <div class="modal-window">
+            <label for="visitor-modal" class="close-btn">&times;</label>
+            <iframe src="form.html"></iframe>
+        </div>
+    </div>
+    <div id="visiter">
+    </div>
+
+
+    <script src="./app.js"></script>
+</body>
+
+</html>

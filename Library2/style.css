@@ -1,0 +1,1027 @@
+.container{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    max-width: 1440px;
+}
+
+body {
+    margin: 0;
+}
+
+header {
+    position: fixed;
+    z-index: 1000;
+    top: 24px;
+    left: 50%;
+    width: 1440px;
+    max-width: calc(100vw - 48px);
+    margin: 0;
+    padding: 10px;
+    box-sizing: border-box;
+    transform: translateX(-50%);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 18px;
+    background: linear-gradient(135deg, #17332d 0%, #23483c 100%);
+    box-shadow: 0 14px 35px rgba(23, 51, 45, 0.22);
+}
+
+header nav,
+header ul,
+header li,
+header a {
+    box-sizing: border-box;
+}
+
+header nav {
+    width: 100%;
+}
+
+header ul {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+header a {
+    display: block;
+    padding: 12px 20px;
+    border-radius: 12px;
+    color: #f7f3e8;
+    font-family: "Segoe UI", Arial, sans-serif;
+    font-size: 15px;
+    font-weight: 650;
+    letter-spacing: 0.2px;
+    text-decoration: none;
+    transition: background-color 180ms ease, color 180ms ease, transform 180ms ease;
+}
+
+header a:hover {
+    background: rgba(255, 255, 255, 0.12);
+    color: #ffffff;
+    transform: translateY(-1px);
+}
+
+header a:focus-visible {
+    outline: 3px solid #d6b879;
+    outline-offset: 3px;
+}
+
+@media (max-width: 700px) {
+    header {
+        top: 12px;
+        width: calc(100vw - 24px);
+        max-width: none;
+    }
+
+    header ul {
+        flex-wrap: wrap;
+    }
+
+    header a {
+        padding: 10px 12px;
+        font-size: 14px;
+    }
+}
+
+/* Загальний контейнер */
+.container {
+    max-width: 1100px;
+    margin: 30px auto;
+    padding: 25px 30px;
+    background-color: #ffffff;
+    border-radius: 16px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    color: #1f2937;
+  }
+  
+  /* Верхній блок (ALL VISITORS + кнопка NEW VISITOR) */
+  .container > div:first-child {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  
+  .container > div:first-child p {
+    font-size: 20px;
+    font-weight: 700;
+    color: #1b3b30;
+    margin: 0;
+    letter-spacing: 0.5px;
+  }
+  
+  .container > div:first-child button {
+    background-color: #1b3b30;
+    color: #ffffff;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s, transform 0.1s;
+  }
+  
+  .container > div:first-child button:hover {
+    background-color: #265243;
+  }
+  
+  .container > div:first-child button:active {
+    transform: scale(0.98);
+  }
+  
+  /* Лінія-розділювач */
+  .container hr {
+    border: none;
+    border-top: 1px solid #e5e7eb;
+    margin: 20px 0;
+  }
+  
+  /* Нижній блок з фільтрами (Sort by та Search) */
+  .container > div:last-child {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+  }
+  
+  /* Внутрішні групи (окремо Sort by і окремо Search) */
+  .container > div:last-child > div {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  
+  .container > div:last-child p {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 600;
+    color: #4b5563;
+  }
+  
+  /* Поля вводу та випадаючий список */
+  .container select,
+  .container input[type="text"] {
+    padding: 9px 14px;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    font-size: 14px;
+    color: #1f2937;
+    background-color: #f9fafb;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+  
+  .container select:focus,
+  .container input[type="text"]:focus {
+    border-color: #1b3b30;
+    background-color: #ffffff;
+    box-shadow: 0 0 0 3px rgba(27, 59, 48, 0.1);
+  }
+  
+  /* Кнопки Sort та Search */
+  .container button[type="submit"] {
+    background-color: #e8f0ed;
+    color: #1b3b30;
+    border: 1px solid #c5d8d1;
+    padding: 9px 16px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  
+  .container button[type="submit"]:hover {
+    background-color: #1b3b30;
+    color: #ffffff;
+    border-color: #1b3b30;
+  }
+
+  
+  /* Базові стилі сторінки */
+body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background-color: #f4f6f5;
+    color: #1f2937;
+  }
+  
+  /* ================= ОСНОВНИЙ КОНТЕЙНЕР ================= */
+  .container {
+    max-width: 1100px;
+    margin: 30px auto;
+    padding: 25px 30px;
+    background-color: #ffffff;
+    border-radius: 16px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+  }
+  
+  .container > div:first-child {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  
+  .container > div:first-child p {
+    font-size: 20px;
+    font-weight: 700;
+    color: #1b3b30;
+    margin: 0;
+    letter-spacing: 0.5px;
+  }
+  
+  /* Кнопка NEW VISITOR */
+  .open-modal-btn {
+    display: inline-block;
+    background-color: #1b3b30;
+    color: #ffffff;
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    user-select: none;
+    transition: background-color 0.2s, transform 0.1s;
+  }
+  
+  .open-modal-btn:hover {
+    background-color: #265243;
+  }
+  
+  .open-modal-btn:active {
+    transform: scale(0.98);
+  }
+  
+  .container hr {
+    border: none;
+    border-top: 1px solid #e5e7eb;
+    margin: 20px 0;
+  }
+  
+  .container > div:last-child {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+  }
+  
+  .container > div:last-child > div {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  
+  .container > div:last-child p {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 600;
+    color: #4b5563;
+  }
+  
+  /* Спільні стилі для інпутів та селектів */
+  .container select,
+  .container input[type="text"],
+  .modal-box input[type="text"] {
+    padding: 10px 14px;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    font-size: 14px;
+    color: #1f2937;
+    background-color: #f9fafb;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+  
+  .container select:focus,
+  .container input[type="text"]:focus,
+  .modal-box input[type="text"]:focus {
+    border-color: #1b3b30;
+    background-color: #ffffff;
+    box-shadow: 0 0 0 3px rgba(27, 59, 48, 0.1);
+  }
+  
+  .container button[type="submit"] {
+    background-color: #e8f0ed;
+    color: #1b3b30;
+    border: 1px solid #c5d8d1;
+    padding: 9px 16px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  
+  .container button[type="submit"]:hover {
+    background-color: #1b3b30;
+    color: #ffffff;
+    border-color: #1b3b30;
+  }
+  
+  /* ================= МОДАЛЬНЕ ВІКНО ================= */
+  .modal-toggle {
+    display: none;
+  }
+  
+  /* Заблюрений фон (за замовчуванням прихований) */
+  .modal-overlay {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: rgba(15, 23, 42, 0.45);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.25s ease, visibility 0.25s ease;
+    z-index: 1000;
+  }
+  
+  /* Показ вікна при натисканні на NEW VISITOR */
+  .modal-toggle:checked ~ .modal-overlay {
+    opacity: 1;
+    visibility: visible;
+  }
+  
+/* Невидимий фон для закриття (має бути ПІД вікном, z-index: 1) */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  cursor: pointer;
+  z-index: 1;
+}
+
+/* Невидимий фон для закриття (має бути ПІД вікном, z-index: 1) */
+.modal-backdrop {
+    position: fixed;
+    inset: 0;
+    cursor: pointer;
+    z-index: 1;
+  }
+  
+  /* Саме вікно з формою (має бути НАД фоном, z-index: 2) */
+  .modal-window {
+    position: relative;
+    width: 400px;
+    max-width: 92vw;
+    height: 400px; /* Збільшено висоту, щоб помістилися всі поля та кнопка */
+    background-color: #ffffff;
+    border-radius: 16px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+    overflow: hidden;
+    z-index: 2;
+  }
+  
+  .modal-window iframe {
+    width: 100%;
+    height: 100%;
+    border: none;
+    display: block;
+  }
+
+  .book-modal-window {
+    height: 650px;
+  }
+  
+
+.modal-window iframe {
+  width: 100%;
+  height: 100%;
+  border: none;
+  display: block;
+}
+
+  
+  /* Картка модального вікна */
+  .modal-box {
+    position: relative;
+    width: 380px;
+    max-width: 90vw;
+    background-color: #ffffff;
+    padding: 28px 30px;
+    border-radius: 16px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+    box-sizing: border-box;
+    z-index: 1001;
+    transform: translateY(-15px);
+    transition: transform 0.25s ease;
+  }
+  
+  .modal-toggle:checked ~ .modal-overlay .modal-box {
+    transform: translateY(0);
+  }
+  
+  /* Хрестик закриття */
+  .close-btn {
+    position: absolute;
+    top: 20px;
+    right: 22px;
+    z-index: 3;
+    font-size: 26px;
+    line-height: 1;
+    color: #6b7280;
+    cursor: pointer;
+    user-select: none;
+    transition: color 0.2s, transform 0.2s;
+  }
+  
+  .close-btn:hover {
+    color: #1b3b30;
+    transform: scale(1.1);
+  }
+  
+  /* Внутрішні елементи форми */
+  .modal-box p:first-of-type {
+    margin: 0 0 18px 0;
+    padding-bottom: 14px;
+    font-size: 20px;
+    font-weight: 700;
+    color: #1b3b30;
+    border-bottom: 1px solid #e5e7eb;
+  }
+  
+  .modal-box p:not(:first-of-type) {
+    margin: 16px 0 6px 0;
+    font-size: 14px;
+    font-weight: 600;
+    color: #4b5563;
+  }
+  
+  .modal-box input[type="text"],
+  .modal-box input[type="number"] {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 10px 14px;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    font-size: 14px;
+    color: #1f2937;
+    background-color: #f9fafb;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+
+  .modal-box input[type="text"]:focus,
+  .modal-box input[type="number"]:focus {
+    border-color: #1b3b30;
+    background-color: #ffffff;
+    box-shadow: 0 0 0 3px rgba(27, 59, 48, 0.1);
+  }
+  
+  .modal-box button[type="submit"] {
+    width: 100%;
+    margin-top: 24px;
+    padding: 11px;
+    background-color: #1b3b30;
+    color: #ffffff;
+    border: none;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s;
+  }
+  
+  .modal-box button[type="submit"]:hover {
+    background-color: #265243;
+  }
+  
+
+  /* Стилі для самої форми всередині iframe (form.html) */
+body.iframe-form-body {
+    margin: 0;
+    padding: 25px 30px;
+    background-color: #ffffff;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    color: #1f2937;
+    box-sizing: border-box;
+  }
+  
+  body.iframe-form-body > p:first-of-type {
+    margin: 0 0 18px 0;
+    padding-bottom: 14px;
+    font-size: 20px;
+    font-weight: 700;
+    color: #1b3b30;
+    border-bottom: 1px solid #e5e7eb;
+  }
+  
+  body.iframe-form-body p:not(:first-of-type) {
+    margin: 14px 0 6px 0;
+    font-size: 14px;
+    font-weight: 600;
+    color: #4b5563;
+  }
+  
+  body.iframe-form-body input[type="text"] {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 10px 14px;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    font-size: 14px;
+    background-color: #f9fafb;
+    outline: none;
+  }
+
+  body.iframe-form-body input[type="number"] {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 10px 14px;
+      border: 1px solid #d1d5db;
+      border-radius: 8px;
+      font-size: 14px;
+      background-color: #f9fafb;
+      outline: none;
+  }
+
+  body.iframe-form-body input[type="number"]:focus {
+      border-color: #1b3b30;
+      background-color: #ffffff;
+  }
+  
+  body.iframe-form-body input[type="text"]:focus {
+    border-color: #1b3b30;
+    background-color: #ffffff;
+  }
+  
+  body.iframe-form-body button[type="submit"] {
+    width: 100%;
+    margin-top: 22px;
+    padding: 11px;
+    background-color: #1b3b30;
+    color: #ffffff;
+    border: none;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  
+  body.iframe-form-body button[type="submit"]:hover {
+    background-color: #265243;
+  }
+
+  /* Стилі форми додавання книги всередині модального вікна */
+  body.book-form-body {
+      margin: 0;
+      padding: 25px 30px;
+      box-sizing: border-box;
+      background-color: #ffffff;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      color: #1f2937;
+  }
+
+  body.book-form-body > p:first-of-type {
+      margin: 0 0 18px 0;
+      padding-bottom: 14px;
+      font-size: 20px;
+      font-weight: 700;
+      color: #1b3b30;
+      border-bottom: 1px solid #e5e7eb;
+  }
+
+  body.book-form-body form p {
+      margin: 14px 0 6px 0;
+      font-size: 14px;
+      font-weight: 600;
+      color: #4b5563;
+  }
+
+  body.book-form-body input[type="text"],
+  body.book-form-body input[type="number"],
+  body.book-form-body input[type="file"] {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 10px 14px;
+      border: 1px solid #d1d5db;
+      border-radius: 8px;
+      background-color: #f9fafb;
+      color: #1f2937;
+      font-size: 14px;
+      outline: none;
+  }
+
+  body.book-form-body input[type="text"]:focus,
+  body.book-form-body input[type="number"]:focus,
+  body.book-form-body input[type="file"]:focus {
+      border-color: #1b3b30;
+      background-color: #ffffff;
+      box-shadow: 0 0 0 3px rgba(27, 59, 48, 0.1);
+  }
+
+  body.book-form-body input[type="file"]::file-selector-button {
+      margin-right: 12px;
+      padding: 9px 14px;
+      border: 0;
+      border-radius: 8px;
+      background: #1b3b30;
+      color: #ffffff;
+      font: 600 14px "Segoe UI", Arial, sans-serif;
+      cursor: pointer;
+  }
+
+  body.book-form-body input[type="file"]::file-selector-button:hover {
+      background: #265243;
+  }
+
+  body.book-form-body button[type="submit"] {
+      width: 100%;
+      margin-top: 22px;
+      padding: 11px;
+      border: none;
+      border-radius: 8px;
+      background-color: #1b3b30;
+      color: #ffffff;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+  }
+
+  body.book-form-body button[type="submit"]:hover {
+      background-color: #265243;
+  }
+  body.iframe-form-body p {
+    margin: 14px 0 6px 0;
+    font-size: 14px;
+    font-weight: 600;
+    color: #4b5563;
+}
+
+body.iframe-form-body input[type="text"] {
+    width: 100%;
+    padding: 10px 14px;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    font-size: 14px;
+    background-color: #f9fafb;
+}
+
+body.iframe-form-body button[type="submit"] {
+    background-color: #1b3b30;
+    color: #ffffff;
+    border: none;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 600;
+}
+/* Стиль для "New visitor:" */
+body.iframe-form-body > p:first-of-type {
+  margin: 0 0 18px 0;
+  padding-bottom: 14px;
+  font-size: 20px; /* Розмір тексту для "New visitor:" */
+  font-weight: 700;
+  color: #1b3b30;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+/* Стиль для тексту у формі */
+body.iframe-form-body form p {
+  margin: 14px 0 6px 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: #4b5563;
+}
+
+body > .container:nth-of-type(2) > div:first-child {
+  justify-content: flex-start;
+  gap: 12px;
+}
+
+body > .container:nth-of-type(2) > div:first-child > p {
+  margin-right: auto;
+}
+
+#visiter {
+  max-width: 1100px;
+  margin: 0 auto 30px;
+  padding: 22px 28px;
+  box-sizing: border-box;
+  border: 1px solid #e5e7eb;
+  border-radius: 16px;
+  background: #ffffff;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+  color: #374151;
+  font-size: 15px;
+  line-height: 2.4;
+  white-space: pre-line;
+}
+
+#visiter::before {
+  display: block;
+  margin-bottom: 10px;
+  color: #1b3b30;
+  content: "Зареєстровані відвідувачі";
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+#visiter button {
+  margin-left: 12px;
+  padding: 7px 12px;
+  border: 1px solid #f0c4c4;
+  border-radius: 8px;
+  background: #fff1f1;
+  color: #a12c2c;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.4;
+  cursor: pointer;
+  transition: background-color 180ms ease, border-color 180ms ease, transform 180ms ease;
+}
+
+#visiter button:hover {
+  border-color: #e4a4a4;
+  background: #ffe3e3;
+  transform: translateY(-1px);
+}
+
+#visiter button:active {
+  transform: scale(0.98);
+}
+
+#visiter button:focus-visible {
+  outline: 3px solid rgba(161, 44, 44, 0.25);
+  outline-offset: 2px;
+}
+
+/* Фінальні стилі для кнопки форми книги */
+body.book-form-body form button[type="submit"] {
+  width: 100%;
+  box-sizing: border-box;
+  margin-top: 22px;
+  padding: 11px;
+  border: none;
+  border-radius: 8px;
+  background: #1b3b30;
+  color: #ffffff;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+body.book-form-body form button[type="submit"]:hover {
+  background: #265243;
+}
+
+body.book-form-body .book-save-btn {
+  appearance: none !important;
+  -webkit-appearance: none !important;
+  width: 100% !important;
+  box-sizing: border-box !important;
+  margin: 22px 0 0 !important;
+  padding: 11px 16px !important;
+  border: 0 !important;
+  border-radius: 12px !important;
+  background: #1b3b30 !important;
+  color: #ffffff !important;
+  font: 600 15px "Segoe UI", Arial, sans-serif !important;
+  line-height: normal !important;
+  text-align: center !important;
+  text-shadow: none !important;
+  box-shadow: 0 4px 12px rgba(27, 59, 48, 0.18) !important;
+  cursor: pointer !important;
+}
+
+body.book-form-body .book-save-btn:hover {
+  background: #265243 !important;
+}
+
+#books {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 20px;
+  max-width: 1100px;
+  margin: 0 auto 30px;
+  padding: 0 30px;
+  box-sizing: border-box;
+}
+
+#books > div {
+  padding: 18px;
+  box-sizing: border-box;
+  border: 1px solid #e5e7eb;
+  border-radius: 16px;
+  background: #ffffff;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+  color: #374151;
+}
+
+#books > div h3 {
+  margin: 0 0 12px;
+  color: #1b3b30;
+  font-size: 18px;
+}
+
+#books > div img {
+  display: block;
+  width: 200px;
+  height: 300px;
+  margin-bottom: 14px;
+  border-radius: 10px;
+  object-fit: cover;
+  background: #f1f5f3;
+}
+
+#books > div p {
+  margin: 6px 0;
+  font-size: 14px;
+}
+
+#books .book-detail-label,
+#books .book-detail-value {
+  text-decoration: none;
+}
+
+#books .book-detail-label {
+  color: #4b5563;
+}
+
+#books .book-detail-value {
+  color: #1b3b30;
+  font-weight: 600;
+}
+
+#books > div button {
+  width: 100%;
+  margin-top: 14px;
+  padding: 9px 12px;
+  border: 1px solid #f0c4c4;
+  border-radius: 8px;
+  background: #fff1f1;
+  color: #a12c2c;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 180ms ease, border-color 180ms ease, transform 180ms ease;
+}
+
+#books > div button:hover {
+  border-color: #e4a4a4;
+  background: #ffe3e3;
+  transform: translateY(-1px);
+}
+
+#books > div label {
+  align-items: center;
+  gap: 8px;
+  margin-top: 14px;
+  color: #1b3b30;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+#books > div .issued-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+#books > div .issued-row label {
+  margin-top: 0;
+}
+
+.cards-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  margin-bottom: 20px;
+}
+
+.issue-form {
+  display: none;
+  width: 100%;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.issue-form.is-open {
+  display: flex;
+}
+
+.issue-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: 1;
+  min-width: 220px;
+  color: #4b5563;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.issue-form select {
+  padding: 9px 14px;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  background: #f9fafb;
+  color: #1f2937;
+  font-size: 14px;
+}
+
+.cards-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.cards-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #ffffff;
+}
+
+.cards-table th,
+.cards-table td {
+  padding: 12px;
+  border-bottom: 1px solid #e5e7eb;
+  text-align: left;
+  font-size: 14px;
+}
+
+.cards-table th {
+  color: #1b3b30;
+  background: #f4f6f5;
+  font-weight: 700;
+}
+
+.cards-table button {
+  padding: 8px 12px;
+  border: 1px solid #c5d8d1;
+  border-radius: 8px;
+  background: #e8f0ed;
+  color: #1b3b30;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.cards-table button[data-delete-card] {
+  border-color: #f0c4c4;
+  background: #fff1f1;
+  color: #a12c2c;
+}
+
+.cards-table button[data-delete-card]:hover {
+  border-color: #e4a4a4;
+  background: #ffe3e3;
+}
+
+#books > div input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  accent-color: #1b3b30;
+  cursor: pointer;
+}
+
+
+#books > div p {
+  opacity: 0.5;
+}
+
+.statistics-container h1 {
+  margin: 0 0 24px;
+  color: #1b3b30;
+}
+
+.statistics-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 20px;
+}
+
+.statistics-card {
+  padding: 20px;
+  border: 1px solid #e5e7eb;
+  border-radius: 16px;
+  background: #ffffff;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+}
+
+.statistics-card h2 {
+  margin: 0 0 16px;
+  color: #1b3b30;
+  font-size: 18px;
+}
+
+.statistics-card ol {
+  margin: 0;
+  padding-left: 24px;
+  color: #374151;
+  line-height: 1.8;
+}
